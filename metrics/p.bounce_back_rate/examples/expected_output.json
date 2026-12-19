@@ -1,0 +1,54 @@
+{
+  "metric_version": "1.0.0",
+  "tour": "PGA",
+  "season": 2026,
+  "as_of": "2026-12-19",
+  "rating_cohort_size": 4,
+  "players": [
+    {
+      "player_id": "A",
+      "completed_rounds": 20,
+      "excluded_rounds": 0,
+      "opportunities": 40,
+      "successes": 40,
+      "bounce_back_pct": 100.0,
+      "bounce_back_rating": 100.0
+    },
+    {
+      "player_id": "B",
+      "completed_rounds": 20,
+      "excluded_rounds": 0,
+      "opportunities": 40,
+      "successes": 20,
+      "bounce_back_pct": 50.0,
+      "bounce_back_rating": 50.0
+    },
+    {
+      "player_id": "C",
+      "completed_rounds": 20,
+      "excluded_rounds": 0,
+      "opportunities": 40,
+      "successes": 20,
+      "bounce_back_pct": 50.0,
+      "bounce_back_rating": 50.0
+    },
+    {
+      "player_id": "D",
+      "completed_rounds": 20,
+      "excluded_rounds": 0,
+      "opportunities": 40,
+      "successes": 0,
+      "bounce_back_pct": 0.0,
+      "bounce_back_rating": 0.0
+    },
+    {
+      "player_id": "E",
+      "completed_rounds": 19,
+      "excluded_rounds": 0,
+      "opportunities": 38,
+      "successes": 38,
+      "bounce_back_pct": null,
+      "bounce_back_rating": null
+    }
+  ]
+}
