@@ -1,0 +1,496 @@
+{
+  "version": "0.1.0-research",
+  "source_sha256": "a28e2c6c78376f5e61d40a6d87316c9e8481003724fb072d656fd01d87a2062e",
+  "audit": {
+    "raw_rows": 36864,
+    "duplicate_rows_quarantined": 42,
+    "invalid_keys": 0,
+    "missing_sg": 7684,
+    "sg_sum_mismatch": 561,
+    "round_count_invalid": 317,
+    "unknown_finish": 7995,
+    "usable_rows": 28268,
+    "usable_players": 482,
+    "usable_events": 246
+  },
+  "snapshots": 1490,
+  "proxy_players": 77,
+  "target_coverage": {
+    "sg_30": 665,
+    "finish_30": 665,
+    "sg_90": 892,
+    "finish_90": 892,
+    "sg_180": 1055,
+    "finish_180": 1055
+  },
+  "evaluation": {
+    "sg_30": {
+      "train_n": 101,
+      "validation": {
+        "recent": {
+          "n": 303,
+          "positives": 66,
+          "prevalence": 0.21782178217821782,
+          "brier": 0.16816743942406448,
+          "auroc": 0.6733154328091038,
+          "average_precision": 0.3309594634876716,
+          "top_decile_lift": 1.4809384164222874
+        },
+        "expanded": {
+          "n": 303,
+          "positives": 66,
+          "prevalence": 0.21782178217821782,
+          "brier": 0.1735792465903283,
+          "auroc": 0.6883390870732643,
+          "average_precision": 0.341545918304366,
+          "top_decile_lift": 1.6290322580645162
+        }
+      },
+      "selected": "recent",
+      "train_players": 19,
+      "test_players": 50,
+      "test_constant": {
+        "n": 261,
+        "positives": 75,
+        "prevalence": 0.28735632183908044,
+        "brier": 0.2070159196698092,
+        "auroc": 0.5,
+        "average_precision": 0.28735632183908044,
+        "top_decile_lift": 1.16
+      },
+      "test_recent": {
+        "n": 261,
+        "positives": 75,
+        "prevalence": 0.28735632183908044,
+        "brier": 0.19156210590535747,
+        "auroc": 0.6630107526881721,
+        "average_precision": 0.4867823453804739,
+        "top_decile_lift": 2.1911111111111112
+      },
+      "selected_top_coefficients": [
+        [
+          "base_top25",
+          -0.3010042559843635
+        ],
+        [
+          "base_sg",
+          -0.29452084276943113
+        ],
+        [
+          "sg_gain",
+          0.14215513478820968
+        ],
+        [
+          "recent_top25",
+          -0.09381501862145146
+        ],
+        [
+          "recent_sg",
+          -0.08348649836405894
+        ]
+      ],
+      "test_expanded": {
+        "n": 261,
+        "positives": 75,
+        "prevalence": 0.28735632183908044,
+        "brier": 0.19754618981528926,
+        "auroc": 0.6524014336917563,
+        "average_precision": 0.46435068769151455,
+        "top_decile_lift": 2.062222222222222
+      },
+      "provisional_gate": true
+    },
+    "finish_30": {
+      "train_n": 101,
+      "validation": {
+        "recent": {
+          "n": 303,
+          "positives": 75,
+          "prevalence": 0.24752475247524752,
+          "brier": 0.19003664855935865,
+          "auroc": 0.5628654970760234,
+          "average_precision": 0.27578307656481105,
+          "top_decile_lift": 0.912258064516129
+        },
+        "expanded": {
+          "n": 303,
+          "positives": 75,
+          "prevalence": 0.24752475247524752,
+          "brier": 0.2043903622107939,
+          "auroc": 0.6290058479532165,
+          "average_precision": 0.3319479440184786,
+          "top_decile_lift": 1.5638709677419353
+        }
+      },
+      "selected": "recent",
+      "train_players": 19,
+      "test_players": 50,
+      "test_constant": {
+        "n": 261,
+        "positives": 76,
+        "prevalence": 0.29118773946360155,
+        "brier": 0.20753731228363528,
+        "auroc": 0.5,
+        "average_precision": 0.29118773946360155,
+        "top_decile_lift": 1.0175438596491226
+      },
+      "test_recent": {
+        "n": 261,
+        "positives": 76,
+        "prevalence": 0.29118773946360155,
+        "brier": 0.20366671776007778,
+        "auroc": 0.6004267425320057,
+        "average_precision": 0.37491958753892335,
+        "top_decile_lift": 1.526315789473684
+      },
+      "selected_top_coefficients": [
+        [
+          "base_top25",
+          -0.40787815206098205
+        ],
+        [
+          "base_sg",
+          0.0928983376239866
+        ],
+        [
+          "sg_gain",
+          -0.058908555234029415
+        ],
+        [
+          "recent_top25",
+          -0.04640453695981861
+        ],
+        [
+          "recent_sg",
+          0.015913424495484538
+        ]
+      ],
+      "test_expanded": {
+        "n": 261,
+        "positives": 76,
+        "prevalence": 0.29118773946360155,
+        "brier": 0.21394563224105703,
+        "auroc": 0.5564011379800853,
+        "average_precision": 0.3517974928034926,
+        "top_decile_lift": 1.2719298245614035
+      },
+      "provisional_gate": true
+    },
+    "sg_90": {
+      "train_n": 124,
+      "validation": {
+        "recent": {
+          "n": 385,
+          "positives": 53,
+          "prevalence": 0.13766233766233765,
+          "brier": 0.11806849395415295,
+          "auroc": 0.7577858604228235,
+          "average_precision": 0.30941917224245813,
+          "top_decile_lift": 2.4213836477987423
+        },
+        "expanded": {
+          "n": 385,
+          "positives": 53,
+          "prevalence": 0.13766233766233765,
+          "brier": 0.12765097089570304,
+          "auroc": 0.7896112752898385,
+          "average_precision": 0.37577935444888694,
+          "top_decile_lift": 3.3526850507982586
+        }
+      },
+      "selected": "recent",
+      "train_players": 17,
+      "test_players": 49,
+      "test_constant": {
+        "n": 326,
+        "positives": 63,
+        "prevalence": 0.19325153374233128,
+        "brier": 0.15670186335594935,
+        "auroc": 0.5,
+        "average_precision": 0.19325153374233128,
+        "top_decile_lift": 1.2544492544492545
+      },
+      "test_recent": {
+        "n": 326,
+        "positives": 63,
+        "prevalence": 0.19325153374233128,
+        "brier": 0.1277067868632428,
+        "auroc": 0.7622065302673667,
+        "average_precision": 0.5322674066718435,
+        "top_decile_lift": 3.6065416065416067
+      },
+      "selected_top_coefficients": [
+        [
+          "base_sg",
+          -0.544540546312578
+        ],
+        [
+          "base_top25",
+          -0.27269237849804684
+        ],
+        [
+          "sg_gain",
+          0.23871787391252935
+        ],
+        [
+          "recent_sg",
+          -0.17364556793419814
+        ],
+        [
+          "recent_top25",
+          -0.017314444764565628
+        ]
+      ],
+      "test_expanded": {
+        "n": 326,
+        "positives": 63,
+        "prevalence": 0.19325153374233128,
+        "brier": 0.1462464821959386,
+        "auroc": 0.7278652906029333,
+        "average_precision": 0.4453362125074879,
+        "top_decile_lift": 2.665704665704666
+      },
+      "provisional_gate": true
+    },
+    "finish_90": {
+      "train_n": 124,
+      "validation": {
+        "recent": {
+          "n": 385,
+          "positives": 71,
+          "prevalence": 0.18441558441558442,
+          "brier": 0.15893230929884808,
+          "auroc": 0.5509554140127388,
+          "average_precision": 0.218395990137789,
+          "top_decile_lift": 1.3903936439147706
+        },
+        "expanded": {
+          "n": 385,
+          "positives": 71,
+          "prevalence": 0.18441558441558442,
+          "brier": 0.15486804186194753,
+          "auroc": 0.6187314972638377,
+          "average_precision": 0.2718493763740155,
+          "top_decile_lift": 1.6684723726977249
+        }
+      },
+      "selected": "expanded",
+      "train_players": 17,
+      "test_players": 49,
+      "test_constant": {
+        "n": 326,
+        "positives": 45,
+        "prevalence": 0.13803680981595093,
+        "brier": 0.12195263423195005,
+        "auroc": 0.5,
+        "average_precision": 0.13803680981595093,
+        "top_decile_lift": 0.8781144781144781
+      },
+      "test_recent": {
+        "n": 326,
+        "positives": 45,
+        "prevalence": 0.13803680981595093,
+        "brier": 0.12130589239362757,
+        "auroc": 0.5372874654013444,
+        "average_precision": 0.2625397071558416,
+        "top_decile_lift": 2.195286195286195
+      },
+      "test_expanded": {
+        "n": 326,
+        "positives": 45,
+        "prevalence": 0.13803680981595093,
+        "brier": 0.14624660551920945,
+        "auroc": 0.5197311190193753,
+        "average_precision": 0.1503061534022499,
+        "top_decile_lift": 1.3171717171717172
+      },
+      "selected_top_coefficients": [
+        [
+          "recent_volatility",
+          -0.4277801373896769
+        ],
+        [
+          "peer_putt",
+          -0.389570711304789
+        ],
+        [
+          "base_top25",
+          -0.30753012281729036
+        ],
+        [
+          "observed_seasons",
+          0.24111829920228856
+        ],
+        [
+          "good_event_rate",
+          -0.22454350132328701
+        ],
+        [
+          "peer_ott",
+          0.2211137172560408
+        ],
+        [
+          "course_count",
+          0.18195430142678803
+        ],
+        [
+          "elite_skill_gap",
+          -0.1651330220591247
+        ]
+      ],
+      "provisional_gate": false
+    },
+    "sg_180": {
+      "train_n": 115,
+      "validation": {
+        "recent": {
+          "n": 391,
+          "positives": 35,
+          "prevalence": 0.08951406649616368,
+          "brier": 0.11009500862933164,
+          "auroc": 0.7079454253611557,
+          "average_precision": 0.20559953644264098,
+          "top_decile_lift": 2.2342857142857144
+        },
+        "expanded": {
+          "n": 391,
+          "positives": 35,
+          "prevalence": 0.08951406649616368,
+          "brier": 0.13260139902372997,
+          "auroc": 0.7777688603531301,
+          "average_precision": 0.2568716613911704,
+          "top_decile_lift": 2.513571428571429
+        }
+      },
+      "selected": "recent",
+      "train_players": 17,
+      "test_players": 44,
+      "test_constant": {
+        "n": 325,
+        "positives": 47,
+        "prevalence": 0.14461538461538462,
+        "brier": 0.12428075619173744,
+        "auroc": 0.5,
+        "average_precision": 0.14461538461538462,
+        "top_decile_lift": 0.4190844616376531
+      },
+      "test_recent": {
+        "n": 325,
+        "positives": 47,
+        "prevalence": 0.14461538461538462,
+        "brier": 0.08854282381540923,
+        "auroc": 0.8468544313485382,
+        "average_precision": 0.6336789093139507,
+        "top_decile_lift": 4.819471308833011
+      },
+      "selected_top_coefficients": [
+        [
+          "base_sg",
+          -0.5902373209367452
+        ],
+        [
+          "recent_top25",
+          -0.42404351003688107
+        ],
+        [
+          "sg_gain",
+          0.29021228381855835
+        ],
+        [
+          "recent_sg",
+          -0.16150011933139719
+        ],
+        [
+          "base_top25",
+          0.0014667021247782794
+        ]
+      ],
+      "test_expanded": {
+        "n": 325,
+        "positives": 47,
+        "prevalence": 0.14461538461538462,
+        "brier": 0.11969424458571719,
+        "auroc": 0.7430736262054186,
+        "average_precision": 0.4995516529353188,
+        "top_decile_lift": 3.9813023855577048
+      },
+      "provisional_gate": true
+    },
+    "finish_180": {
+      "train_n": 115,
+      "validation": {
+        "recent": {
+          "n": 391,
+          "positives": 53,
+          "prevalence": 0.13554987212276215,
+          "brier": 0.14032497582353518,
+          "auroc": 0.5562688400133974,
+          "average_precision": 0.14275254382360508,
+          "top_decile_lift": 0.18443396226415096
+        },
+        "expanded": {
+          "n": 391,
+          "positives": 53,
+          "prevalence": 0.13554987212276215,
+          "brier": 0.14096029543409394,
+          "auroc": 0.6594283800379591,
+          "average_precision": 0.19587209311784176,
+          "top_decile_lift": 1.4754716981132077
+        }
+      },
+      "selected": "recent",
+      "train_players": 17,
+      "test_players": 44,
+      "test_constant": {
+        "n": 325,
+        "positives": 35,
+        "prevalence": 0.1076923076923077,
+        "brier": 0.09905001339955802,
+        "auroc": 0.5,
+        "average_precision": 0.1076923076923077,
+        "top_decile_lift": 0.2813852813852814
+      },
+      "test_recent": {
+        "n": 325,
+        "positives": 35,
+        "prevalence": 0.1076923076923077,
+        "brier": 0.09459385652708394,
+        "auroc": 0.6805911330049261,
+        "average_precision": 0.22317993933470856,
+        "top_decile_lift": 2.813852813852814
+      },
+      "selected_top_coefficients": [
+        [
+          "base_top25",
+          -0.4061292859217852
+        ],
+        [
+          "recent_top25",
+          -0.2362294602747379
+        ],
+        [
+          "sg_gain",
+          0.11982658658576721
+        ],
+        [
+          "recent_sg",
+          0.08301956326123887
+        ],
+        [
+          "base_sg",
+          -0.0033497772082601487
+        ]
+      ],
+      "test_expanded": {
+        "n": 325,
+        "positives": 35,
+        "prevalence": 0.1076923076923077,
+        "brier": 0.11171244632948604,
+        "auroc": 0.5762561576354681,
+        "average_precision": 0.15510548422413176,
+        "top_decile_lift": 1.6883116883116882
+      },
+      "provisional_gate": true
+    }
+  }
+}

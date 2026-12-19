@@ -1,0 +1,50 @@
+# Methodology / formula register
+
+## 1 Requirements and output contract
+User-confirmed: rapid improvement in both skill and competitive results/ranking; identify undervalued above-peer skills; include growth in physical and mental/competitive dimensions; 30/90/180-day horizons; prospects, qualifiers, rookies and professionals within their first five seasons. Phase 1 is research-only, since the source lacks verified debut, amateur/qualifier, physical and mental-behavioral history. User approved clearly marked research draft. Define separate targets rather than multiply correlated probabilities.
+
+Intended entity: stable player master ID × as-of snapshot × horizon × cohort × model version. Define actual career season by verified first professional season, not PGA TOUR debut; rookie category separately per official tour rules. Date-versioned status: prospect (pre-pro), qualifier (documented status/pathway), rookie (official tour criteria), early pro (career seasons 1–5). Assign a primary status and keep flags; do not conflate PGA Tour membership with pro start. Rank peers within appropriate tour/development stage, and establish a common stroke-performance reference before cross-tour comparison. Official rules can change by year; retain the historical rule revision.
+
+## 2 Target definitions
+t is score snapshot cutoff, h ∈ {30,90,180} calendar days. Past P = [t-365,t), recent R = [t-90,t), prior Q = [t-180,t-90). Future F_h = [t,t+h). The prototype uses completed tournament date as known-at proxy and round-weighted reported event SG; it is **field-relative**, not verified adjustment to a common tour reference. Planned target uses common-reference SG per round. For any set W:
+
+$$\mu_{p,k,W}=\frac{\sum_{e\in W}n_{p,e}SG_{p,e,k}}{\sum_{e\in W}n_{p,e}}$$
+
+n = observed rounds in player-event, SG in strokes per round (archive interpretation inferred from magnitude and additive structure; actual SG-round denominator needs confirmation). Positive means better. Skill breakout label:
+
+$$Y^{skill}_{p,t,h}=1[\mu_{p,total,F_h}-\mu_{p,total,P}\ge0.75]$$
+
+Here 0.75 strokes/round is provisional, not optimized. Future sample needs at least 6/12/20 rounds and 2/3/5 events for 30/90/180 days. History needs 20 rounds inside 365d and 8 rounds/3 events inside 90d. A future window without sufficient play/measurement or extending beyond archive end is censored, never labelled failure. The probability is conditional on sufficient recorded future play, not unconditional; report this limitation. For live model add explicit probability of activity and data coverage if modeling unconditional breakout.
+
+Competitive proxy: T25(W)=number of recognized top-25 finishes (ties inclusive) divided by number of recognized finishes; CUT/MDF are non-top25, withdrawals/DQ/unknown excluded. All events equally weighted; no reliable complete field or field strength available. Label:
+
+$$Y^{results}_{p,t,h}=1[T25(F_h)-T25(P)\ge0.20]$$
+
+A point change of 0.20 = 20 percentage points, not relative 20%. Ceilings can restrict ability of already elite players to hit threshold. Assess threshold and alternate targets prospectively by baseline skill bracket. Do not reinterpret absence of results as poor performance. Planned independent OWGR target: improvement in dated ranking percentile or ranking point average (e.g. +10 percentile points provisional), using an archived, comparable ranked population and revision. Unranked/first-entry prospects are a distinct event; do not substitute zero. Not implemented. Also model promotion as separate hazard with verified eligibility dates.
+
+## 3 Historical feature formulas
+For component k, G_k=mu_(k,R)-mu_(k,P); acceleration A=mu_(total,R)-mu_(total,Q) (null when Q absent). The 365-day baseline contains the recent window; the separate acceleration comparison uses disjoint windows. Recent volatility = event-level SG population SD (unweighted); bad/good event rates = fractions SG_total<-1 or >1 respectively; positive_skill_count = number of G_k>0 over four categories. Putting dependence = max(0,G_putt)-max(0,G_ott+G_app). No claim that putting is intrinsically bad; evaluate incremental persistence. Distinct sampled courses is only a coverage proxy, not course adaptability.
+
+Peer empirical average rank divided by number of eligible snapshots for same date (fraction in (0,1]); if all tied same percentile and difference 0. This is a descriptive within-archive peer rank, not official ranking. In production enforce a minimum peer cohort (proposed 25), stage and tour reference; too small returns null. Hidden gaps:
+- H_total = peer(mu_total,R) - peer(T25(R)).
+- H_ball = peer(mu_ott,R + mu_app,R) - peer(T25(R)).
+- H_elite = max(peer(mu_ott,R), peer(mu_app,R), peer(mu_arg,R), peer(mu_putt,R)) - peer(T25(R)).
+- Proposed named hidden trait flag if peer percentile ≥80%, gap ≥20 percentage points and evidence persists in two nonoverlapping periods; minimum matched observations/cohort agreed per metric. Test max-selection bias and false positives. Flag must not be conflated with probability or assign a guaranteed positive weight.
+
+## 4 Expanded physical and competitive behavior model (future)
+Read the 80-trait register. Treat raw physical measurements (matched club, lie, shot type and conditions) as independently versioned measurements. For each growth trait X direction d∈{-1,+1}:
+$$\Delta X=d(\bar X_R-\bar X_Q),\quad z=(\Delta X-\operatorname{median}(\Delta X_{peers}))/\max(\epsilon,1.4826\operatorname{MAD}(\Delta X_{peers}))$$
+MAD = median absolute deviation; reference estimated from eligible historical stage/tour peers strictly before deployment cutoffs. If insufficient valid observations, near-zero scale or no comparable baseline, return null, retain uncertainty and coverage. epsilon a training-defined numerical floor, not a substitute for absent variation. Fit caps/shrinkage on training data only. Do not use speed gain without dispersion, contact quality and course context. For opportunity/recovery traits use observed-minus-expected outcomes under a frozen pre-shot baseline; e.g. recovery residual = mean(Y_birdie - expected probability from matched context before relevant shot). Mental-facing dimensions are **behavioral evidence** (resilience, closing, damage control, decision quality), not claims about psychology, medical status or inner state. Require timestamps and context; observed outcome patterns are confounded by skill, playing conditions and selection.
+
+Separate groups: physical capacity, shot quality, current/baseline skill, hidden specialization, conversion opportunity, competitive behavior, developmental pathway, exposure/context. Fit regularized group-aware or hierarchical models and compare nested ablation increments. Do not add correlated SG components and total as independent fixed-weight ratings. No invented weight allocated to unmeasured physical or behavioral features. Optional user-facing group scores can be stage-specific percentile ranks with confidence/coverage, not predictions. Train distinct prospect/qualifier model on amateur/qualifier data and transferable physical signals, not a pro-SG model with missing pro statistics imputed to average.
+
+## 5 Executable historical research candidate
+For each target and horizon, standardize feature values from training only after median imputation with missing indicators. Candidate recent: five variables (base SG, recent SG, SG gain, base top25, recent top25). Expanded: these plus 21 features (see BASIC/EXTRA in code) including component growth, skill/result gaps and volatility. Fixed L2-regularized logistic regression C=0.1; standard scaler; seed=19; no imputation of unavailable data modalities. Model:
+$$p=\sigma(\beta_0+\sum_j\beta_jz_j)=1/(1+e^{-(\beta_0+\sum_j\beta_jz_j)})$$
+Coefficients estimated from historical training rows, not hand-set weights; they are conditional associations, not causal effects. Validation Brier score selects candidate before the holdout. Fit selected and baseline comparators on combined eligible train+validation; constant comparator uses training+validation prevalence. Compare holdout Brier, AUROC, average precision and top-decile lift. No absolute calibrated deployment claim. Future: fit calibration on separate time blocks, quantify clustered uncertainty over players and calendar periods, calibrate within prospect/rookie/early-pro cohorts, test against naive last-performance and model without hidden/physical/behavioral features.
+
+## 6 Snapshot and gate
+Monthly first-of-month snapshots 2017-01 through 2022-06. Archive first observed season ≥2017 after 2015–2016 washout only proxy for early career; <=5 observed season numbers at cutoff. It does not verify official rookie or pro career year. Use 2019 and 2021 temporal boundaries: train label window ends <=2019-01-01; validation snapshot >=2019-01-01 with label window ending <=2021-01-01; holdout snapshot >=2021-01-01, fully observed label windows only. No crossing of labels between splits. Repeated player/month snapshots and overlapping within-split outcomes mean rows are correlated. Model gate (provisional): selected Brier below constant, no worse than recent comparator, top-decile lift >1, >=20 positive holdout observations. One target failed. Conditions for deployment remain stricter: verified cohorts, common-reference SG, dated ranks, actual future activity coverage, calibration and independent later-season holdout, stage-specific evaluation. Never tune on current holdout then call it independent.
+
+## 7 Delivery and monitoring
+Use versioned player/date feature snapshots with provenance, sample sizes, missing flags and model ID, explicit data-coverage confidence. Forecast probabilities for each horizon and outcome separately; no guarantee of monotonicity across different horizon-defined labels; no implied joint probability. Track calibration by cohort, errors, drift, trait stability, return to prior peak, and new player exposure; review monthly. Publish ranked watchlists only after approval of deployment criteria. Historical prototype intentionally does not produce real current player predictions. 
