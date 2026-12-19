@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "input": [
+    0,
+    180
+  ],
+  "expected": 100
+}
