@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "input": {
+    "temp_f": 72,
+    "humidity": 50,
+    "wind_mph": 4,
+    "precip_mm": 0,
+    "gust_mph": null
+  },
+  "expected": {
+    "formula": "WTR-v1-pilot",
+    "metric_coverage": 0.85,
+    "observed": 5,
+    "adjusted": 4.25
+  }
+}

@@ -1,0 +1,3 @@
+# WTR-v1-pilot
+
+Weighted component scores: temperature 25%, humidity 10%, wind 30%, precipitation 20%, gust 15%. Each uses the piecewise thresholds in `normalize_wtr.py` (authoritative implementation). Coverage C is the sum of available weights; adjusted A is the sum of available weighted scores, published only if C >= 0.5. Observed = A/C if C > 0. Missing components are not observations of zero. Scale approximately -5 to +5; not a calibrated scoring-impact estimate. Tee-time UTC floor-hour join is a proxy, not shot-time weather. Naive timestamps are assumed UTC by the imported code; verify upstream timezone.
