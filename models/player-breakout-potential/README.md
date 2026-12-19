@@ -3,6 +3,9 @@
 
 **RESEARCH DRAFT — NOT DEPLOYABLE.** Historical event-proxy backtest executed; full intended population, common-reference SG, OWGR ranks, physical and behavioral trait validation pending. The owner approved publication of a research draft. Do not interpret reported backtest as performance for genuine rookies, amateur prospects, or qualifying players.
 
+## Independent audit and newer research revision
+See [v0.2.0 audit research](v0.2.0-audit-research/README.md) for the three-agent review, corrected forward targets, trajectory and data-quality implementation, and 32 passing tests. This supersedes the v0.1 research design, not a claim of proven predictive superiority. The original files remain available for reproducibility.
+
 ## Objective
 Detect rapid, sustainable ascension among prospects, qualifiers, rookies and pros within their first five seasons. Horizon: 30/90/180 days. Outputs are separate probability targets for skill and competitive results, plus peer-relative hidden skill and growth indicators. Future world-ranking target and richer physical/behavioral predictors are specified but not validated. No live predictions generated. No claim of mental-state measurement.
 
