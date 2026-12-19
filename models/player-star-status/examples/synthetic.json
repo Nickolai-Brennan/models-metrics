@@ -1,0 +1,6 @@
+{
+  "recognition": {"survey": 80, "unique_followers": 80},
+  "social": {"followers": 70, "engagement": 70, "mentions": 70},
+  "live": {"gallery": 90, "share": 90, "broadcast": 90},
+  "endorsements": {"active": 60, "categories": 60, "campaigns": 60}
+}
